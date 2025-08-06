@@ -1,0 +1,11 @@
+[Unit]
+Description=Silent Screenshot Daemon
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/home/$USER/screenshot_silent_daemon.sh
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

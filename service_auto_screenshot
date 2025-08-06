@@ -1,0 +1,123 @@
+🧩 1. 📂 Move the Files
+Assuming your script is saved at:
+
+bash
+Copy
+Edit
+/home/<your-username>/screenshot_silent_daemon.sh
+Place both files in appropriate locations:
+
+bash
+Copy
+Edit
+sudo mv screenshot_silent_daemon.sh /home/<your-username>/
+sudo mv screenshot_daemon.service /etc/systemd/system/
+🧩 2. 🛠 Make Script Executable
+bash
+Copy
+Edit
+chmod +x /home/<your-username>/screenshot_silent_daemon.sh
+🧩 3. 🔁 Enable the Service
+bash
+Copy
+Edit
+sudo systemctl daemon-reexec
+sudo systemctl daemon-reload
+sudo systemctl enable screenshot_daemon.service
+sudo systemctl start screenshot_daemon.service
+Use this to check its status:
+
+bash
+Copy
+Edit
+systemctl status screenshot_daemon.service
+🎯 Screenshots of Specific Windows Only
+To capture a specific window instead of the full screen, modify the script line:
+
+From:
+
+bash
+Copy
+Edit
+gnome-screenshot -f "$FILE"
+To:
+
+bash
+Copy
+Edit
+gnome-screenshot -w -f "$FILE"
+-w captures only the currently focused window.
+
+🧹 Auto-delete Screenshots Older Than X Days
+Add this inside your script before sleep 60:
+
+bash
+Copy
+Edit
+# Delete screenshots older than 3 days
+find "$DIR" -type f -name '*.png' -mtime +3 -delete
+Change +3 to how many days you want to keep.
+
+Would you like me to generate the final version of the .sh script with:
+
+Window-only screenshots ✅
+
+Auto-delete older than 3 days ✅
+Let me know and I’ll prepare the full file again. 
+
+
+
+
+
+ If You Used nohup ./script.sh &:
+1. Find the Process ID (PID)
+Run this in terminal:
+
+bash
+Copy
+Edit
+ps aux | grep screenshot_silent_window_noflash.sh
+Example output:
+
+bash
+Copy
+Edit
+avinash   12245  0.0  0.1  12345  5678 ?  Ss   12:00   0:00 /bin/bash ./screenshot_silent_window_noflash.sh
+2. Kill the Process
+Use the PID (e.g., 12245) and run:
+
+bash
+Copy
+Edit
+kill 12245
+If it doesn't stop, force it with:
+
+bash
+Copy
+Edit
+kill -9 12245
+✅ If You Set It Up as a systemd Service
+If you're using the systemd service method (screenshot_daemon.service):
+
+Stop the Service:
+bash
+Copy
+Edit
+sudo systemctl stop screenshot_daemon.service
+Disable Auto-Start on Boot:
+bash
+Copy
+Edit
+sudo systemctl disable screenshot_daemon.service
+🧹 (Optional) Clean Up Log Files or Old Screenshots:
+bash
+Copy
+Edit
+rm ~/screenshots/*.png
+rm ~/ss_log.txt
+
+
+
+
+Ask ChatGPT
+

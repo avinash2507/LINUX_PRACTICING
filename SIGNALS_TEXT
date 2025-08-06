@@ -1,0 +1,74 @@
+In Linux, a signal is a software interrupt sent to a process to notify it of events like termination, suspension, or user-defined triggers. It is one of the oldest and simplest forms of inter-process communication (IPC) in Unix-like systems.
+
+🧠 Internals of Signals in Linux
+What Happens Internally:
+The kernel sends a signal to a process (e.g., due to an event or via system call).
+
+The signal is stored in the process’s pending signal queue.
+
+If the process is running, the kernel interrupts it at a safe point.
+
+The signal is then:
+
+Handled by a custom signal handler (if defined).
+
+Or uses default action (like kill or ignore).
+
+🔢 Common Linux Signals
+Signal Name	Number	Default Action	Description
+SIGINT	2	Terminate	Interrupt from keyboard (Ctrl+C)
+SIGTERM	15	Terminate	Termination request
+SIGKILL	9	Terminate (forced)	Cannot be caught or ignored
+SIGSTOP	19	Stop	Pause execution
+SIGCONT	18	Continue	Resume from stop
+SIGCHLD	17	Ignore	Sent to parent when child exits
+SIGSEGV	11	Terminate (core)	Segmentation fault
+SIGALRM	14	Terminate	Alarm clock (timer expired)
+
+✅ Signal-Handling Example in C
+c
+Copy
+Edit
+#include <stdio.h>
+#include <stdlib.h>
+#include <signal.h>
+#include <unistd.h>
+
+// Custom handler for SIGINT (Ctrl+C)
+void sigint_handler(int sig) {
+    printf("\nCaught signal %d (SIGINT). Exiting safely.\n", sig);
+    exit(0);
+}
+
+int main() {
+    // Register signal handler
+    signal(SIGINT, sigint_handler);
+
+    // Infinite loop
+    while (1) {
+        printf("Running... Press Ctrl+C to exit.\n");
+        sleep(1);
+    }
+
+    return 0;
+}
+🧪 Output:
+vbnet
+Copy
+Edit
+Running... Press Ctrl+C to exit.
+Running... Press Ctrl+C to exit.
+^C
+Caught signal 2 (SIGINT). Exiting safely.
+🛠️ Advanced Signal APIs
+1. signal() – basic handler registration
+2. sigaction() – modern replacement, more control
+3. kill(pid, sig) – send signal to a process
+4. raise(sig) – send signal to current process
+5. alarm(seconds) – schedule SIGALRM
+💡 Example: Using kill in Terminal
+bash
+Copy
+Edit
+kill -SIGINT 1234     # Send Ctrl+C-like interrupt to PID 1234
+kill -9 1234          # Forcefully kill process (SIGKILL)
